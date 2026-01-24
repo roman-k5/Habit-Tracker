@@ -66,6 +66,7 @@ class _SignupScreenState extends State<SignupScreen> {
       await _authService.signUpWithEmail(
         email: _emailController.text.trim(),
         password: _passwordController.text,
+        fullName: _fullNameController.text.trim(),
       );
 
       if (mounted) {

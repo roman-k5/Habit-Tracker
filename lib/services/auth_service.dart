@@ -13,12 +13,18 @@ class AuthService {
   Future<UserCredential> signUpWithEmail({
     required String email,
     required String password,
+    required String fullName,
   }) async {
     try {
-      return await _auth.createUserWithEmailAndPassword(
+      final credential = await _auth.createUserWithEmailAndPassword(
         email: email,
         password: password,
       );
+      
+      // Set the display name
+      await credential.user?.updateDisplayName(fullName);
+      
+      return credential;
     } catch (e) {
       rethrow;
     }
