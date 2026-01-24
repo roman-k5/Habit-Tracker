@@ -40,7 +40,7 @@ class HabitService {
 
   // Update Habit
   Future<void> updateHabit(Habit habit) async {
-    await _habitsCollection.doc(habit.id).update(habit.toJson());
+    await _habitsCollection.doc(habit.id).set(habit.toJson(), SetOptions(merge: true));
   }
 
   // Delete Habit

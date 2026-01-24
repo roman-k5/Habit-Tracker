@@ -16,7 +16,6 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final HabitService _habitService = HabitService();
-  bool _congratsShown = false;
 
   User? get user => FirebaseAuth.instance.currentUser;
 
@@ -101,11 +100,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _toggleHabit(Habit habit) async {
-    if (_congratsShown) {
-      setState(() {
-        _congratsShown = false;
-      });
-    }
     final updatedHabit = habit.toggleCompletion(_selectedDate);
     await _habitService.updateHabit(updatedHabit);
   }
@@ -388,7 +382,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   style: TextStyle(color: Colors.grey[700]),
                                 ),
                                 const SizedBox(height: 16),
-                                if (percentage == 100 && _congratsShown)
+                                if (percentage == 100)
                                   const Center(
                                     child: Text(
                                       "Congratulations!\nYou're staying consistent!",
@@ -405,35 +399,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                     children: [
                                       Expanded(
                                         child: ElevatedButton(
-                                          onPressed: () {
-                                            if (percentage == 100) {
-                                              setState(() {
-                                                _congratsShown = true;
-                                              });
-                                            }
-                                          },
-                                          style: ElevatedButton.styleFrom(
-                                            backgroundColor: const Color(
-                                              0xFF00C853,
-                                            ),
-                                            shape: RoundedRectangleBorder(
-                                              borderRadius: BorderRadius.circular(8),
-                                            ),
-                                          ),
-                                          child: Text(
-                                            percentage == 100
-                                                ? 'Call it a day'
-                                                : 'Keep going',
-                                            style: const TextStyle(
-                                              color: Colors.white,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      if (percentage < 100)
-                                        const SizedBox(width: 8),
-                                      if (percentage < 100)
-                                        OutlinedButton(
                                           onPressed: () async {
                                             final shouldEnd = await showDialog<bool>(
                                                   context: context,
@@ -467,15 +432,20 @@ class _HomeScreenState extends State<HomeScreen> {
                                               }
                                             }
                                           },
-                                          style: OutlinedButton.styleFrom(
-                                            foregroundColor: Colors.orange,
-                                            side: const BorderSide(color: Colors.orange),
+                                          style: ElevatedButton.styleFrom(
+                                            backgroundColor: const Color(0xFF00C853),
                                             shape: RoundedRectangleBorder(
                                               borderRadius: BorderRadius.circular(8),
                                             ),
                                           ),
-                                          child: const Text('Call day (skip)'),
+                                          child: const Text(
+                                            'Call it a day',
+                                            style: TextStyle(
+                                              color: Colors.white,
+                                            ),
+                                          ),
                                         ),
+                                      ),
                                     ],
                                   ),
                               ],
