@@ -398,7 +398,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   Row(
                                     children: [
                                       Expanded(
-                                        child: ElevatedButton(
+                                        child: OutlinedButton(
                                           onPressed: () async {
                                             final shouldEnd = await showDialog<bool>(
                                                   context: context,
@@ -432,18 +432,14 @@ class _HomeScreenState extends State<HomeScreen> {
                                               }
                                             }
                                           },
-                                          style: ElevatedButton.styleFrom(
-                                            backgroundColor: const Color(0xFF00C853),
+                                          style: OutlinedButton.styleFrom(
+                                            foregroundColor: Colors.orange,
+                                            side: const BorderSide(color: Colors.orange),
                                             shape: RoundedRectangleBorder(
                                               borderRadius: BorderRadius.circular(8),
                                             ),
                                           ),
-                                          child: const Text(
-                                            'Call it a day',
-                                            style: TextStyle(
-                                              color: Colors.white,
-                                            ),
-                                          ),
+                                          child: const Text('Call it a day (SKIP)'),
                                         ),
                                       ),
                                     ],
