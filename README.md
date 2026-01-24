@@ -1,162 +1,92 @@
 # Habitly - Habit Tracker
 
-A beautiful and intuitive Flutter app designed to help you build consistency, one day at a time. Track your daily habits, monitor your progress, and celebrate your wins with real-time statistics and streak tracking.
+A Flutter app to track daily habits, monitor progress with real-time statistics, and build consistency through streak tracking.
 
 ## ✨ Features
 
-- **Dark & Light Theme**: Seamlessly switch between dark and light modes with a single tap
-- **Real-Time Habit Tracking**: Add, edit, and delete habits with instant updates
-- **Weekly Statistics**: Monitor your habit completion rates with visual progress bars
-- **Streak Tracking**: Track consecutive days of habit completion with automatic failure detection
-- **User Authentication**: Secure Firebase authentication with email and Google Sign-In
-- **Cloud Sync**: All your habits and data sync across devices with Cloud Firestore
-- **Bottom Navigation**: Easy navigation between Home, Stats, and Profile screens
-- **User Profile**: Manage your account, privacy settings, and theme preferences
-- **Responsive UI**: Optimized for all screen sizes with adaptive layouts
+- **Dark & Light Theme**: Toggle between dark and light modes
+- **Habit Tracking**: Add, edit, and delete daily habits
+- **Weekly Statistics**: Real-time completion rates with color-coded progress bars
+- **Streak Tracking**: Track consecutive days and automatic failure detection
+- **Firebase Authentication**: Email-based user authentication
+- **Cloud Sync**: All data syncs with Cloud Firestore
+- **Bottom Navigation**: Home, Stats, and Profile screens
+- **User Profile**: Manage account and privacy settings
 
 ## 🛠️ Tech Stack
 
-- **Framework**: Flutter (Dart)
-- **Backend**: Firebase (Authentication, Cloud Firestore, Storage)
-- **State Management**: ValueNotifier for theme management
-- **Real-time Database**: Cloud Firestore
-- **Image Handling**: image_picker for profile photos
-- **HTTP**: For API calls
-- **Icons**: Material Design Icons, Cupertino Icons
+- **Framework**: Flutter 3.10.4
+- **Language**: Dart
+- **Backend**: Firebase (Auth, Cloud Firestore)
+- **State Management**: ValueNotifier
+- **Packages**: http, path_provider, flutter_launcher_icons
 
 ## 📁 Project Structure
 
 ```
 lib/
-├── main.dart                 # App entry point with theme system
-├── homescreen.dart           # Main habit tracking interface
-├── stats_screen.dart         # Weekly statistics and analytics
-├── profile.dart              # User profile and settings
-├── login_screen.dart         # Email login
-├── signup_screen.dart        # User registration
-├── welcomescreen.dart        # Initial authentication choice
-├── account_privacy.dart      # Account and privacy settings
-├── models/                   # Data models
-│   └── habit_model.dart      # Habit data structure
-└── services/                 # Firebase and API services
-    └── firestore_service.dart # Cloud Firestore operations
+├── main.dart              # App entry point with theme system
+├── homescreen.dart        # Habit tracking interface with bottom nav
+├── stats_screen.dart      # Weekly stats and progress bars
+├── profile.dart           # User profile and theme settings
+├── login_screen.dart      # Email login
+├── signup_screen.dart     # User registration
+├── welcomescreen.dart     # Auth choice screen with logo
+├── account_privacy.dart   # Account and privacy management
+├── models/
+│   └── habit_model.dart   # Habit data structure
+└── services/
+    └── firestore_service.dart  # Cloud Firestore operations
 ```
 
-## 🎨 Color Scheme
+## 🎨 Design
 
-**Dark Mode**:
-- Scaffold: `#0A0E27`
-- Cards: `#1A1F3A`
-- Text: White
-- Accent: `#00C853` (Green)
-
-**Light Mode**:
-- Scaffold: White
-- Cards: Light Gray
-- Text: Dark Gray
-- Accent: `#00C853` (Green)
+**Dark Mode**: `#0A0E27` background, `#1A1F3A` cards, green accent `#00C853`
+**Light Mode**: White background, light gray cards, green accent `#00C853`
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Flutter SDK (3.10.4 or higher)
-- Dart SDK
-- Firebase project setup
-- Android Studio or Xcode for emulator/device testing
+- Flutter SDK 3.10.4+
+- Firebase project configured
+- Android/iOS emulator or device
 
 ### Installation
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/roman-k5/Habit-Tracker.git
-   cd habit_tracker
-   ```
+```bash
+git clone https://github.com/roman-k5/Habit-Tracker-.git
+cd habit_tracker
+flutter pub get
+flutter run
+```
 
-2. **Install dependencies**:
-   ```bash
-   flutter pub get
-   ```
+### Firebase Setup
+1. Create Firebase project
+2. Add `google-services.json` (Android) to `android/app/`
+3. Add `GoogleService-Info.plist` (iOS) to `ios/Runner/`
 
-3. **Configure Firebase**:
-   - Set up a Firebase project at [firebase.google.com](https://firebase.google.com)
-   - Download `google-services.json` (Android) and `GoogleService-Info.plist` (iOS)
-   - Place them in the respective platform directories
+## 📱 How to Use
 
-4. **Run the app**:
-   ```bash
-   flutter run
-   ```
+- **Home Screen**: Add habits, check them off daily
+- **Stats Screen**: View weekly completion rates and progress
+- **Profile**: Toggle dark/light mode, manage account
 
-## 📱 Usage
+## 🔄 Real-Time Features
 
-### Adding a Habit
-1. Tap the **+** button on the Home screen
-2. Enter the habit name (e.g., "Morning Run")
-3. Add a subtitle (e.g., "30 mins")
-4. Set a streak goal (default: 30 days)
-5. Tap **Add**
+- Live habit updates via Cloud Firestore
+- Instant theme switching with ValueNotifier
+- Week-focused progress tracking (last 7 days)
+- Color-coded completion bars (green/orange/red)
 
-### Tracking Your Progress
-- **Check off**: Tap the checkbox to mark a habit as completed for the day
-- **Uncheck**: Tap again to mark as incomplete
-- **Real-time Updates**: Changes sync instantly to Cloud Firestore
+## � Notes
 
-### Viewing Statistics
-- Tap the **Stats** tab to see weekly completion rates
-- Color-coded progress bars:
-  - 🟢 Green (80%+): Excellent consistency
-  - 🟠 Orange (50-79%): Good progress
-  - 🔴 Red (<50%): Needs improvement
-- Track your most consistent habit and overall completion rate
-
-### Profile & Settings
-- Tap the **Profile** tab to view your account
-- Toggle between Dark and Light themes
-- Manage privacy settings
-- Update your profile information
-
-## 🔒 Security
-
-- Firebase Authentication for secure user access
-- Cloud Firestore security rules to protect user data
-- Password encryption for sensitive information
-- No hardcoded API keys or credentials
-
-## 🎯 Key Metrics Tracked
-
-1. **Days on App**: Total days since account creation
-2. **Consistent Days**: Days with at least one completed habit
-3. **Most Consistent Habit**: Habit with the highest completion rate
-4. **Completion Rate by Habit**: Individual habit completion percentages
-
-## 🔄 Real-Time Updates
-
-All data updates are real-time using:
-- Cloud Firestore StreamBuilder for live habit changes
-- ValueNotifier for instant theme updates
-- Automatic date-based calculations for streaks and consistency
-
-## 📝 Notes
-
+- **Why no image storage?** Firebase Storage incurs costs after the free tier (1GB/month). To keep the app free, profile images are not persisted. Image picker package is available but not utilized.
 - Habits reset daily (00:00 local time)
-- Streak counter automatically resets if a day is missed
-- All dates are stored in UTC for consistency across timezones
-- Profile images can't be changed.
+- Streak counter resets automatically if a day is missed
+- All dates stored in UTC for timezone consistency
 
-## 🤝 Contributing
+## �👤 Author
 
-Contributions are welcome! Feel free to open issues or submit pull requests for improvements.
-
-## 📄 License
-
-This project is open source and available under the MIT License.
-
-## 👤 Author
-
-**Roman Karki** - [GitHub Profile](https://github.com/roman-k5)
-
----
-
-**Build consistency, one day at a time.** ✨
+**Roman K** - [GitHub](https://github.com/roman-k5)
 
 
