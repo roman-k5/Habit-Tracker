@@ -4,7 +4,7 @@ import 'package:habit_tracker/firebase_options.dart';
 import 'package:habit_tracker/welcomescreen.dart';
 
 // Global theme notifier
-final themeNotifier = ValueNotifier<ThemeMode>(ThemeMode.dark);
+final themeNotifier = ValueNotifier<ThemeMode>(ThemeMode.light);
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
