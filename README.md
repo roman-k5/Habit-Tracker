@@ -78,14 +78,14 @@ flutter run
 - Week-focused progress tracking (last 7 days)
 - Color-coded completion bars (green/orange/red)
 
-## � Notes
+## Notes
 
 - **Why no image storage?** Firebase Storage incurs costs after the free tier (1GB/month). To keep the app free, profile images are not persisted. Image picker package is available but not utilized.
 - Habits reset daily (00:00 local time)
 - Streak counter resets automatically if a day is missed
 - All dates stored in UTC for timezone consistency
 
-## �👤 Author
+## Author
 
 **Roman K** - [GitHub](https://github.com/roman-k5)
 
